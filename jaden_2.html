@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1a28">
+<title>Jaden Gorrilla — Photographer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#0a1a28;--surface:#11293d;--line:#1e4562;--text:#eaf7ff;--mist:#9fbbd0;--sky:#5cb8f0;--deep:#0f6fb0;--sun:#ffd23f;--ink:#0a1a28}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.9rem 2rem;background:rgba(10,26,40,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:.2rem;list-style:none}
+.nav-links a{display:block;font-weight:700;font-size:.9rem;color:var(--text);text-decoration:none;padding:.5rem .85rem;border-radius:999px}
+.nav-links a[aria-current]{background:var(--sky);color:var(--ink)}
+.menu-btn{display:none;background:none;border:2px solid var(--line);border-radius:12px;color:var(--text);font-size:1.4rem;line-height:1;width:46px;height:46px;cursor:pointer}
+h1,h2,h3,.work-title,.service-name,.stat-val,.shoot-label-num,.photo-card-title,.label{font-family:'Fredoka',sans-serif;font-weight:600}
+em{font-style:normal}
+.label{font-weight:500;font-size:1.05rem;color:var(--sky);margin-bottom:2rem}
+.eyebrow{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:.85rem;padding:.3rem 1rem;border-radius:999px;margin-bottom:1.2rem}
+.hero-bg{background:linear-gradient(180deg,#0f3550 0%,#0c2740 60%,var(--bg) 100%)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reel{overflow:hidden;margin-top:3rem}
+.reel-track{display:flex;width:max-content;animation:slide 70s linear infinite}
+.reel-img{flex:none;width:clamp(150px,22vw,300px);aspect-ratio:3/4;margin-right:1rem;border-radius:20px;border:2px solid var(--line);background:var(--surface) center/cover no-repeat}
+@keyframes slide{to{transform:translateX(-50%)}}
+.p1{background-image:url("1.jpg")}.p2{background-image:url("2.jpg")}.p3{background-image:url("3.jpg")}.p4{background-image:url("4.jpg")}.p5{background-image:url("5.jpg")}.p6{background-image:url("6.jpg")}.p7{background-image:url("7.jpg")}.p8{background-image:url("8.jpg")}.p9{background-image:url("9.jpg")}
+footer{padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;color:var(--mist);font-size:.9rem;border-top:1px solid var(--line)}
+.footer-socials{display:flex;gap:1.5rem}
+.footer-socials a{color:var(--sky);font-weight:700;text-decoration:none;padding:.4rem 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.reel{overflow-x:auto}.reel-track,.marquee-track{animation:none}}
+@media(max-width:1100px){
+nav{padding:.8rem 1.25rem}.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;gap:.3rem;padding:1rem 1.25rem 1.5rem;max-height:80vh;overflow-y:auto}
+.nav-links.active{display:flex}
+.nav-links a{font-size:1.05rem;padding:.8rem 1rem}}
+@media(max-width:768px){footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}.reel-img{width:62vw;border-radius:18px}}
+#hero{padding:9rem 3rem 3rem}
+.hero-title{font-size:clamp(3rem,9vw,7.5rem);line-height:1;letter-spacing:-.01em}
+.hero-title em{color:var(--sky)}
+.hero-sub{margin-top:1.5rem;font-size:1.15rem;max-width:520px;color:var(--mist)}
+#hero .reel{margin:3rem -3rem 0}
+.marquee{background:var(--sky);color:var(--ink);overflow:hidden;white-space:nowrap;padding:.8rem 0}
+.marquee-track{display:flex;width:max-content;animation:slide 30s linear infinite}
+.marquee-track span{font-family:'Fredoka',sans-serif;font-weight:500;margin-right:2.5rem}
+#works,#about,#services,#contact{padding:6rem 3rem}
+.works-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.work-item{position:relative;overflow:hidden;border-radius:24px;border:2px solid var(--line)}
+.work-item:nth-child(1){grid-row:span 2}.work-item:nth-child(4){grid-column:span 2}
+.work-thumb{width:100%;aspect-ratio:4/3;display:block;background:var(--surface) center/cover no-repeat}
+.work-item:nth-child(1) .work-thumb{aspect-ratio:3/4;height:100%}
+.work-item:nth-child(4) .work-thumb{aspect-ratio:16/7}
+.work-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,26,40,.92),transparent 55%);display:flex;align-items:flex-end;padding:1.5rem}
+.work-num{font-weight:800;font-size:.8rem;color:var(--sun);display:block}
+.work-title{font-size:1.5rem;line-height:1.1}
+.work-cat{font-size:.85rem;color:var(--mist)}
+.t1{background-image:url("19.jpg")}.t2{background-image:url("11.jpg")}.t3{background-image:url("12.jpg")}.t4{background-image:url("13.jpg")}
+#about{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;background:var(--surface);border-radius:40px;margin:0 1.5rem}
+.about-portrait{position:relative}
+.about-portrait-img{width:100%;aspect-ratio:3/4;border-radius:28px;background:var(--bg) url("17.jpg") center/cover no-repeat;border:2px solid var(--line)}
+.portrait-tag{position:absolute;bottom:-1rem;right:-1rem;background:var(--sun);color:var(--ink);font-weight:800;padding:.6rem 1.3rem;border-radius:999px}
+.about-text h2{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1;margin-bottom:1.4rem}
+.about-text h2 em{color:var(--sky)}
+.about-text p{color:var(--mist);margin-bottom:1rem}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.about-stats>div{background:var(--bg);border-radius:20px;padding:1.2rem}
+.stat-val{font-size:2.3rem;line-height:1;color:var(--sun)}
+.stat-label{font-size:.85rem;color:var(--mist);margin-top:.3rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.service-card{padding:2.2rem;background:var(--surface);border-radius:28px;border:2px solid var(--line)}
+.service-num{font-weight:800;color:var(--sky);margin-bottom:1.2rem}
+.service-name{font-size:1.5rem;line-height:1.2;margin-bottom:.7rem}
+.service-desc{font-size:.95rem;color:var(--mist)}
+#contact{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.contact-title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(2.6rem,5.5vw,4.6rem);line-height:1.05}
+.contact-title em{color:var(--sky)}
+.contact-sub{color:var(--mist);margin-top:1.2rem}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-field input,.form-field textarea{width:100%;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:.9rem 1.2rem;color:var(--text);font-family:'Nunito',sans-serif;font-size:1rem;resize:none}
+.form-field input::placeholder,.form-field textarea::placeholder{color:var(--mist);opacity:.9}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--sky);outline:none}
+.form-field textarea{min-height:110px}
+.btn-submit{align-self:flex-start;background:var(--sun);color:var(--ink);font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;border:none;padding:1rem 2.2rem;min-height:48px;border-radius:999px;cursor:pointer}
+@media(max-width:768px){
+#hero{padding:7rem 1.5rem 2rem}#hero .reel{margin:2.5rem -1.5rem 0}
+#works,#about,#services,#contact{padding:4rem 1.5rem}#about{margin:0 .5rem;border-radius:28px}
+.works-grid,#about,.services-grid,#contact{grid-template-columns:1fr;gap:2rem}.works-grid{gap:1rem}
+.work-item:nth-child(1){grid-row:auto}.work-item:nth-child(4){grid-column:auto}
+.work-item .work-thumb{aspect-ratio:4/3!important;height:auto!important}
+.portrait-tag{right:.8rem;bottom:.8rem}.about-stats{gap:.6rem}.about-stats>div{padding:.9rem .6rem}.stat-val{font-size:1.8rem}
+.btn-submit{align-self:stretch}}</style>
+</head>
+<body>
+<nav><a class="nav-logo" href="./jaden_2.html">Jaden Gorrilla</a><button class="menu-btn" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nl">&#9776;</button><ul class="nav-links" id="nl"><li><a href="./jaden_2.html" aria-current="page">Home</a></li><li><a href="./gallery_fixed_2.html">Gallery</a></li><li><a href="./photography.html">Photography</a></li><li><a href="./videography.html">Videography</a></li><li><a href="./photogrammetry.html">Photogrammetry</a></li><li><a href="./flight-operations.html">Flight Operations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<section id="hero" class="hero-bg">
+<p class="eyebrow">Visual Storyteller</p>
+<h1 class="hero-title">Light&nbsp;&amp;<br><em>Shadow</em></h1>
+<p class="hero-sub">Portraits. Pets. Sports Photography.<br>Available in the Twin Cities for commissions.</p>
+<div class="reel" aria-hidden="true"><div class="reel-track"><div class="reel-img p1"></div><div class="reel-img p2"></div><div class="reel-img p3"></div><div class="reel-img p4"></div><div class="reel-img p5"></div><div class="reel-img p6"></div><div class="reel-img p7"></div><div class="reel-img p8"></div><div class="reel-img p9"></div><div class="reel-img p1"></div><div class="reel-img p2"></div><div class="reel-img p3"></div><div class="reel-img p4"></div><div class="reel-img p5"></div><div class="reel-img p6"></div><div class="reel-img p7"></div><div class="reel-img p8"></div><div class="reel-img p9"></div></div></div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Portrait</span><span aria-hidden="true">&#10022;</span><span>Nature</span><span aria-hidden="true">&#10022;</span><span>Architecture</span><span aria-hidden="true">&#10022;</span><span>Macro</span><span aria-hidden="true">&#10022;</span><span>Sports</span><span aria-hidden="true">&#10022;</span><span>Pets</span><span aria-hidden="true">&#10022;</span><span>Landscape</span><span aria-hidden="true">&#10022;</span><span>Portrait</span><span aria-hidden="true">&#10022;</span><span>Nature</span><span aria-hidden="true">&#10022;</span><span>Architecture</span><span aria-hidden="true">&#10022;</span><span>Macro</span><span aria-hidden="true">&#10022;</span><span>Sports</span><span aria-hidden="true">&#10022;</span><span>Pets</span><span aria-hidden="true">&#10022;</span><span>Landscape</span><span aria-hidden="true">&#10022;</span></div></div>
+<section id="works"><div class="label reveal">Selected Work</div><div class="works-grid"><div class="work-item reveal"><div class="work-thumb t1" role="img" aria-label="The Weight of Silence"></div><div class="work-overlay"><div><span class="work-num">001</span><div class="work-title">The Weight of Silence</div><div class="work-cat">Fine Art</div></div></div></div><div class="work-item reveal" style=transition-delay:0.15s><div class="work-thumb t2" role="img" aria-label="Kitty"></div><div class="work-overlay"><div><span class="work-num">002</span><div class="work-title">Kitty</div><div class="work-cat">Companions and Pets</div></div></div></div><div class="work-item reveal" style=transition-delay:0.25s><div class="work-thumb t3" role="img" aria-label="Kitty under Couch"></div><div class="work-overlay"><div><span class="work-num">003</span><div class="work-title">Kitty under Couch</div><div class="work-cat">Companions and Pets</div></div></div></div><div class="work-item reveal" style=transition-delay:0.1s><div class="work-thumb t4" role="img" aria-label="Wildlife Study"></div><div class="work-overlay"><div><span class="work-num">004</span><div class="work-title">Wildlife Study</div><div class="work-cat">Documentary Series</div></div></div></div></div></section>
+<section id="about">
+<div class="about-portrait reveal"><div class="about-portrait-img" role="img" aria-label="Portrait of Jaden"></div><div class="portrait-tag">Fine Art</div></div>
+<div class="about-text reveal" style="transition-delay:.2s"><div class="label">About</div><h2>Chasing the <em>unrepeatable</em> moment</h2>
+<p>I am a pet and portrait photographer based in the Twin Cities. My work exists between connection and lived experience — images that invoke emotion, that hold time still, that make you think twice.</p>
+<div class="about-stats"><div><div class="stat-val">0</div><div class="stat-label">Late Photos</div></div><div><div class="stat-val">3–5</div><div class="stat-label">Days Turnaround</div></div><div><div class="stat-val">15</div><div class="stat-label">Years Old</div></div></div></div>
+</section>
+<section id="services"><div class="label reveal">What I Offer</div><div class="services-grid">
+<div class="service-card reveal"><div class="service-num">— 01</div><div class="service-name">Portrait Sessions</div><p class="service-desc">Individual, couple, and family portraits on location. Each session is treated as a bespoke collaboration.</p></div>
+<div class="service-card reveal" style="transition-delay:.1s"><div class="service-num">— 02</div><div class="service-name">Pets and Animals</div><p class="service-desc">Pet portraits on location. Each session is approached as a tailored collaboration, capturing natural behavior, personality, and the connection between pets and their people.</p></div>
+<div class="service-card reveal" style="transition-delay:.2s"><div class="service-num">— 03</div><div class="service-name">Sports Photography</div><p class="service-desc">Sports photography on location. Each session is approached as a tailored collaboration, capturing intensity, movement, and defining moments in real time.</p></div>
+</div></section>
+<section id="contact">
+<div class="reveal"><div class="label">Get in Touch</div><div class="contact-title">Let's make something <em>beautiful</em></div><p class="contact-sub">Available for commissions in the Twin Cities.<br>Response within 48 hours.</p></div>
+<form class="contact-form reveal" style="transition-delay:.2s" action="https://formspree.io/f/mvzdrbpb" method="POST">
+<div class="form-field"><input type="text" name="name" placeholder="Your Name" aria-label="Your Name" autocomplete="name" required></div>
+<div class="form-field"><input type="email" name="email" placeholder="Email Address" aria-label="Email Address" autocomplete="email" required></div>
+<div class="form-field"><textarea name="message" placeholder="Message" aria-label="Message" rows="4" required></textarea></div>
+<button type="submit" class="btn-submit">Send &#8594;</button></form>
+</section>
+<footer><p>&copy; 2026 Jaden Gorrilla. All rights reserved.</p><div class="footer-socials"><a href="https://www.instagram.com/plaidbluerhino/?hl=en">Instagram</a><a href="#">Behance</a><a href="#">LinkedIn</a></div></footer>
+<script>
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal,.gallery-section').forEach(function(el){obs.observe(el)});
+var b=document.getElementById('mb'),l=document.getElementById('nl');
+function setMenu(o){l.classList.toggle('active',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){setMenu(!l.classList.contains('active'))});
+l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+</script>
+</body>
+</html>

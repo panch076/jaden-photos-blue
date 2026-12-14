@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography — Jaden Gorrilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--sky:#5cb8f0;--deep:#0f6fb0;--pale:#eaf7ff;--mid:#cfeafd;--navy:#0f3550;--soft:#4a6b84;--sun:#ffd23f;--white:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--pale);color:var(--navy);font-family:'Nunito',sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
+a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(234,247,255,.9);backdrop-filter:blur(10px)}
+.nav-logo{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.3rem;color:var(--navy);text-decoration:none}
+.nav-links{display:flex;gap:.4rem;list-style:none}
+.nav-links a{font-weight:700;font-size:.95rem;color:var(--navy);text-decoration:none;padding:.5rem 1rem;border-radius:999px;transition:background .25s}
+.nav-links a:hover{background:var(--mid)}
+.nav-links a[aria-current]{background:var(--sky)}
+.menu-btn{display:none;background:none;border:none;color:var(--navy);font-size:1.5rem;cursor:pointer}
+.slot{background:var(--white);border:2px solid var(--mid);border-radius:24px;display:block;width:100%}
+#hero{background:linear-gradient(180deg,var(--sky) 0%,var(--mid) 70%,var(--pale) 100%);padding:9rem 3rem 3rem}
+.hero-content{max-width:1000px}
+.eyebrow{display:inline-block;background:var(--sun);font-weight:800;font-size:.85rem;padding:.3rem 1rem;border-radius:999px;margin-bottom:1.2rem}
+h1{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(2.8rem,7vw,6rem);line-height:1.02;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--white);text-shadow:0 3px 0 var(--deep)}
+.sub{margin-top:1.5rem;max-width:520px;font-size:1.15rem;color:var(--navy)}
+#hero .slot{margin-top:3rem;aspect-ratio:21/9}
+section{padding:6rem 3rem}
+.label{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;color:var(--deep);margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid .slot{aspect-ratio:4/3}
+.grid .slot:nth-child(1){grid-row:span 2;aspect-ratio:auto;min-height:100%}
+.grid .slot:nth-child(4){grid-column:span 2;aspect-ratio:16/7}
+.band{background:var(--white);border-radius:40px;margin:0 1.5rem}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1}
+h2 em{font-style:normal;color:var(--deep)}
+.intro p{color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{padding:2.2rem;background:var(--white);border-radius:28px;border:2px solid var(--mid);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--sky)}
+.num{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--sun);font-family:'Fredoka',sans-serif;font-weight:600;margin-bottom:1.4rem}
+.card h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.5rem;line-height:1.2;margin-bottom:.7rem}
+.card p{font-size:.95rem;color:var(--soft)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.contact h2{font-size:clamp(2.6rem,5.5vw,4.6rem)}
+.contact p{color:var(--soft);margin-bottom:1.6rem}
+.btn{display:inline-block;background:var(--sun);color:var(--navy);font-weight:800;text-decoration:none;padding:1rem 2.2rem;border-radius:999px;box-shadow:0 4px 0 var(--deep);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--deep)}
+footer{padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--soft)}
+footer a{color:var(--deep);font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+@media(max-width:768px){
+nav{padding:1rem 1.5rem}.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--pale);flex-direction:column;padding:1rem 1.5rem 1.5rem}
+.nav-links.on{display:flex}
+#hero{padding:7rem 1.5rem 2rem}#hero .slot{aspect-ratio:4/3}
+section{padding:4rem 1.5rem}.band{margin:0 .5rem;border-radius:28px}
+.grid,.cards,.intro,.contact{grid-template-columns:1fr;gap:2rem}.grid{gap:1rem}
+.grid .slot:nth-child(1){grid-row:auto;aspect-ratio:4/3}.grid .slot:nth-child(4){grid-column:auto;aspect-ratio:4/3}
+footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}}</style></head><body>
+<nav><a class="nav-logo" href="./jaden.html">Jaden Gorrilla</a><button class="menu-btn" id="mb" aria-label="Menu" aria-expanded="false">☰</button><ul class="nav-links" id="nl"><li><a href="./jaden.html">Home</a></li><li><a href="./photography.html" aria-current="page">Photography</a></li><li><a href="./videography.html">Videography</a></li><li><a href="./photogrammetry.html">Photogrammetry</a></li><li><a href="./flight-operations.html">Flight Operations</a></li></ul></nav>
+<div id="hero"><div class="hero-content"><div class="eyebrow">Aerial stills</div><h1>Above the <em>ordinary</em></h1><p class="sub">Landscapes, properties, events and sports venues, photographed from angles the ground can't give you.</p></div><div class="slot" role="img" aria-label="Image placeholder"></div></div>
+<section><div class="label">Selected Aerials</div><div class="grid"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div></section>
+<section class="band"><div class="intro"><h2>Seeing the whole <em>picture</em></h2><p>Drone photography adds scale, context and composition that ground-level cameras can't reach. Every shoot is planned around the light, the location and what you need the image to do.</p></div></section>
+<section><div class="label">What's Included</div><div class="cards"><div class="card"><div class="num">1</div><h3>Landscapes & Nature</h3><p>Wide aerial views that show scale, terrain and light across the Twin Cities and beyond.</p></div><div class="card"><div class="num">2</div><h3>Real Estate & Property</h3><p>Exterior and lot-level views that place a building in its surroundings.</p></div><div class="card"><div class="num">3</div><h3>Events & Sports</h3><p>Overhead coverage of venues, fields and gatherings, planned around the schedule.</p></div></div></section>
+<section class="contact"><div><div class="label">Get in Touch</div><h2>Let's plan your <em>project</em></h2></div><div><p>Available for commissions in the Twin Cities. Response within 48 hours.</p><a class="btn" href="./jaden.html#contact">Send a message</a></div></section>
+<footer><p>&copy; 2026 Jaden Gorrilla. All rights reserved.</p><a href="https://www.instagram.com/plaidbluerhino/?hl=en">Instagram</a></footer>
+<script>var b=document.getElementById('mb'),l=document.getElementById('nl');b.onclick=function(){var o=l.classList.toggle('on');b.setAttribute('aria-expanded',o)}</script>
+</body></html>

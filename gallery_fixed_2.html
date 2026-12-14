@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1a28">
+<title>Gallery — Jaden Gorrilla Photographer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#0a1a28;--surface:#11293d;--line:#1e4562;--text:#eaf7ff;--mist:#9fbbd0;--sky:#5cb8f0;--deep:#0f6fb0;--sun:#ffd23f;--ink:#0a1a28}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.9rem 2rem;background:rgba(10,26,40,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:.2rem;list-style:none}
+.nav-links a{display:block;font-weight:700;font-size:.9rem;color:var(--text);text-decoration:none;padding:.5rem .85rem;border-radius:999px}
+.nav-links a[aria-current]{background:var(--sky);color:var(--ink)}
+.menu-btn{display:none;background:none;border:2px solid var(--line);border-radius:12px;color:var(--text);font-size:1.4rem;line-height:1;width:46px;height:46px;cursor:pointer}
+h1,h2,h3,.work-title,.service-name,.stat-val,.shoot-label-num,.photo-card-title,.label{font-family:'Fredoka',sans-serif;font-weight:600}
+em{font-style:normal}
+.label{font-weight:500;font-size:1.05rem;color:var(--sky);margin-bottom:2rem}
+.eyebrow{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:.85rem;padding:.3rem 1rem;border-radius:999px;margin-bottom:1.2rem}
+.hero-bg{background:linear-gradient(180deg,#0f3550 0%,#0c2740 60%,var(--bg) 100%)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reel{overflow:hidden;margin-top:3rem}
+.reel-track{display:flex;width:max-content;animation:slide 70s linear infinite}
+.reel-img{flex:none;width:clamp(150px,22vw,300px);aspect-ratio:3/4;margin-right:1rem;border-radius:20px;border:2px solid var(--line);background:var(--surface) center/cover no-repeat}
+@keyframes slide{to{transform:translateX(-50%)}}
+.p1{background-image:url("1.jpg")}.p2{background-image:url("2.jpg")}.p3{background-image:url("3.jpg")}.p4{background-image:url("4.jpg")}.p5{background-image:url("5.jpg")}.p6{background-image:url("6.jpg")}.p7{background-image:url("7.jpg")}.p8{background-image:url("8.jpg")}.p9{background-image:url("9.jpg")}
+footer{padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;color:var(--mist);font-size:.9rem;border-top:1px solid var(--line)}
+.footer-socials{display:flex;gap:1.5rem}
+.footer-socials a{color:var(--sky);font-weight:700;text-decoration:none;padding:.4rem 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.reel{overflow-x:auto}.reel-track,.marquee-track{animation:none}}
+@media(max-width:1100px){
+nav{padding:.8rem 1.25rem}.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;gap:.3rem;padding:1rem 1.25rem 1.5rem;max-height:80vh;overflow-y:auto}
+.nav-links.active{display:flex}
+.nav-links a{font-size:1.05rem;padding:.8rem 1rem}}
+@media(max-width:768px){footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}.reel-img{width:62vw;border-radius:18px}}
+#intro{padding:9rem 3rem 3rem;text-align:center}
+#intro>*{max-width:760px;margin-left:auto;margin-right:auto}
+.intro-title{font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;margin-bottom:1.4rem}
+.intro-title em{color:var(--sky)}
+.intro-text{font-size:1.1rem;color:var(--mist)}
+#reel-wrap{padding:0 0 2rem}#reel-wrap .reel{margin-top:0}
+#gallery{padding:4rem 3rem}
+.gallery-section{margin-bottom:2rem;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.gallery-section.visible{opacity:1;transform:none}
+.shoot-label{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem}
+.shoot-label-num{display:grid;place-items:center;flex:none;width:3rem;height:3rem;border-radius:50%;background:var(--sun);color:var(--ink);font-size:1.2rem}
+.shoot-label-text h3{font-size:1.8rem;line-height:1.1}
+.shoot-label-text p{font-size:.9rem;color:var(--sky);font-weight:700}
+.shoot-desc{color:var(--mist);max-width:700px;margin-bottom:2rem}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-bottom:2rem}
+.photo-card{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:24px;border:2px solid var(--line)}
+.photo-card-img{width:100%;height:100%}
+.photo-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,26,40,.92),transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.3rem}
+.photo-card-title{font-size:1.3rem;line-height:1.1}
+.photo-card-meta{font-size:.85rem;color:var(--mist)}
+.shoot-divider{height:2px;background:var(--line);border-radius:2px;margin:4rem 0}
+footer{margin-top:3rem}
+@media(max-width:768px){#intro{padding:7rem 1.5rem 2rem}#gallery{padding:3rem 1.5rem}.photo-grid{grid-template-columns:1fr}.shoot-divider{margin:3rem 0}}</style>
+</head>
+<body>
+<nav><a class="nav-logo" href="./jaden_2.html">Jaden Gorrilla</a><button class="menu-btn" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nl">&#9776;</button><ul class="nav-links" id="nl"><li><a href="./jaden_2.html">Home</a></li><li><a href="./gallery_fixed_2.html" aria-current="page">Gallery</a></li><li><a href="./photography.html">Photography</a></li><li><a href="./videography.html">Videography</a></li><li><a href="./photogrammetry.html">Photogrammetry</a></li><li><a href="./flight-operations.html">Flight Operations</a></li><li><a href="./jaden_2.html#contact">Contact</a></li></ul></nav>
+<section id="intro" class="hero-bg"><p class="eyebrow">Visual Archive</p><h1 class="intro-title">A collection of <em>moments</em></h1>
+<p class="intro-text">Each photograph is a conversation between light, subject, and time. Organized by shoot, this collection captures the essence of portraiture, wildlife, and the in-between moments that make life worth looking at. Shot across the Twin Cities and beyond, these images represent years of chasing perfect light, building trust with subjects, and learning to see the world through a lens.</p></section>
+<section id="reel-wrap" class="hero-bg" style="background:linear-gradient(180deg,#0c2740,var(--bg))"><div class="reel" aria-hidden="true"><div class="reel-track"><div class="reel-img p1"></div><div class="reel-img p2"></div><div class="reel-img p3"></div><div class="reel-img p4"></div><div class="reel-img p5"></div><div class="reel-img p6"></div><div class="reel-img p7"></div><div class="reel-img p8"></div><div class="reel-img p9"></div><div class="reel-img p1"></div><div class="reel-img p2"></div><div class="reel-img p3"></div><div class="reel-img p4"></div><div class="reel-img p5"></div><div class="reel-img p6"></div><div class="reel-img p7"></div><div class="reel-img p8"></div><div class="reel-img p9"></div></div></div></section>
+<section id="gallery"><div class="gallery-section"><div class="shoot-label"><div class="shoot-label-num">01</div><div class="shoot-label-text"><h3>The Gazes</h3><p>Portrait Series / 2025</p></div></div><p class="shoot-desc">A collection of character studies exploring the quiet intimacy of portraiture. Each session draws out moments of genuine presence—unguarded, thoughtful, alive. These portraits celebrate the complexity and beauty found in stillness.</p><div class="photo-grid"><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(135deg,#1b4a6b,#0f2d44)"></div><div class="photo-card-overlay"><div class="photo-card-title">Stillness</div><div class="photo-card-meta">Twin Cities / Film</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(160deg,#16384f,#2a6a94)"></div><div class="photo-card-overlay"><div class="photo-card-title">Reflected Light</div><div class="photo-card-meta">Studio / Digital</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:radial-gradient(ellipse at 30% 70%,#7a6a2a,#12324a)"></div><div class="photo-card-overlay"><div class="photo-card-title">Between Moments</div><div class="photo-card-meta">Location / Film</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(200deg,#245b82,#0c2133)"></div><div class="photo-card-overlay"><div class="photo-card-title">Soft Gaze</div><div class="photo-card-meta">Studio / Film</div></div></div></div></div><div class="shoot-divider"></div><div class="gallery-section"><div class="shoot-label"><div class="shoot-label-num">02</div><div class="shoot-label-text"><h3>Fur &amp; Familiarity</h3><p>Pet Photography / 2024–2025</p></div></div><p class="shoot-desc">Pets have their own quiet language. This series captures the personality, charm, and unguarded moments of animal companions. From playful candids to composed studio portraits, each image reveals the bond between pet and owner—a relationship built on presence and acceptance.</p><div class="photo-grid"><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(135deg,#1b4a6b,#0f2d44)"></div><div class="photo-card-overlay"><div class="photo-card-title">Kitty</div><div class="photo-card-meta">Home Portrait / Digital</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(160deg,#16384f,#2a6a94)"></div><div class="photo-card-overlay"><div class="photo-card-title">Under the Couch</div><div class="photo-card-meta">Candid / Digital</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:radial-gradient(ellipse at 30% 70%,#7a6a2a,#12324a)"></div><div class="photo-card-overlay"><div class="photo-card-title">Curious Nature</div><div class="photo-card-meta">Studio / Digital</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(200deg,#245b82,#0c2133)"></div><div class="photo-card-overlay"><div class="photo-card-title">Golden Hour Bond</div><div class="photo-card-meta">Location / Film</div></div></div></div></div><div class="shoot-divider"></div><div class="gallery-section"><div class="shoot-label"><div class="shoot-label-num">03</div><div class="shoot-label-text"><h3>Wild Moments</h3><p>Nature &amp; Documentary / 2025</p></div></div><p class="shoot-desc">Nature moves at its own pace, indifferent to the camera. These images are exercises in patience and observation—waiting for the light to shift, for animals to reveal themselves, for the landscape to show its most honest face. Documentary work that honors the wild, untamed quality of the natural world.</p><div class="photo-grid"><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(135deg,#1b4a6b,#0f2d44)"></div><div class="photo-card-overlay"><div class="photo-card-title">Untamed</div><div class="photo-card-meta">Outdoor / Film</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(160deg,#16384f,#2a6a94)"></div><div class="photo-card-overlay"><div class="photo-card-title">In Motion</div><div class="photo-card-meta">Wildlife / Digital</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:radial-gradient(ellipse at 30% 70%,#7a6a2a,#12324a)"></div><div class="photo-card-overlay"><div class="photo-card-title">Dawn Light</div><div class="photo-card-meta">Landscape / Film</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(200deg,#245b82,#0c2133)"></div><div class="photo-card-overlay"><div class="photo-card-title">Solitude</div><div class="photo-card-meta">Location / Digital</div></div></div></div></div><div class="shoot-divider"></div><div class="gallery-section"><div class="shoot-label"><div class="shoot-label-num">04</div><div class="shoot-label-text"><h3>Abstractions</h3><p>Fine Art Study / 2025</p></div></div><p class="shoot-desc">Where photography becomes art. This collection experiments with form, shadow, texture, and the space between representation and abstraction. These images prioritize feeling over documentation—exploring how light and composition can evoke emotion without relying on recognizable subject matter.</p><div class="photo-grid"><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(135deg,#1b4a6b,#0f2d44)"></div><div class="photo-card-overlay"><div class="photo-card-title">Form &amp; Shadow</div><div class="photo-card-meta">Studio / Film</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(160deg,#16384f,#2a6a94)"></div><div class="photo-card-overlay"><div class="photo-card-title">Layered</div><div class="photo-card-meta">Experimental / Digital</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:radial-gradient(ellipse at 30% 70%,#7a6a2a,#12324a)"></div><div class="photo-card-overlay"><div class="photo-card-title">Texture</div><div class="photo-card-meta">Close Study / Film</div></div></div><div class="photo-card"><div class="photo-card-img" style="background:linear-gradient(200deg,#245b82,#0c2133)"></div><div class="photo-card-overlay"><div class="photo-card-title">Composition</div><div class="photo-card-meta">Studio / Digital</div></div></div></div></div></section>
+<footer><p>&copy; 2026 Jaden Gorrilla. All rights reserved.</p><div class="footer-socials"><a href="https://www.instagram.com/plaidbluerhino/?hl=en">Instagram</a><a href="#">Behance</a><a href="#">LinkedIn</a></div></footer>
+<script>
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal,.gallery-section').forEach(function(el){obs.observe(el)});
+var b=document.getElementById('mb'),l=document.getElementById('nl');
+function setMenu(o){l.classList.toggle('active',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){setMenu(!l.classList.contains('active'))});
+l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+</script>
+</body>
+</html>
